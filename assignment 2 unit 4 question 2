@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+union demo
+{
+    int i;
+    float f;
+    char ch;
+};
+
+int main()
+{
+    union demo u;
+
+    printf("Size of union = %zu bytes\n", sizeof(u));
+
+    u.i = 10;
+    printf("\nInteger value = %d", u.i);
+    printf("\nAddress of integer = %p", (void *)&u.i);
+
+    u.f = 25.5;
+    printf("\n\nFloat value = %.2f", u.f);
+    printf("\nAddress of float = %p", (void *)&u.f);
+
+    u.ch = 'A';
+    printf("\n\nCharacter value = %c", u.ch);
+    printf("\nAddress of character = %p\n", (void *)&u.ch);
+
+    return 0;
+}
